@@ -1,12 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#f5f8fc">
 
-    <title>Segunda via RGE | CPFL Energia</title>
+    <meta name="description" content="Página independente com atalhos para os canais oficiais de atendimento da RGE e CPFL Energia.">
+
+    <title>Atendimento RGE | Página independente</title>
 
     <style>
         * {
@@ -15,218 +16,245 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --blue: #075da8;
+            --blue-dark: #03477f;
+            --background: #f3f6fa;
+            --text: #263445;
+            --muted: #687789;
+            --border: #e0e7ef;
+            --white: #ffffff;
+        }
+
         body {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             font-family: Arial, Helvetica, sans-serif;
-            background: #f5f7fa;
-            color: #333;
+            background: var(--background);
+            color: var(--text);
         }
 
-        /* Cabeçalho */
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
         .site-header {
             width: 100%;
-            min-height: 85px;
-            padding: 15px 7%;
+            min-height: 76px;
+            padding: 16px 7%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #fff;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            gap: 15px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
         }
 
-        .logo-img {
-            width: 145px;
-            height: auto;
-            object-fit: contain;
-        }
-
-        .btn-header {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 22px;
-            background: #005ca9;
-            color: #fff;
+        .brand {
+            color: var(--blue);
+            font-size: 21px;
+            font-weight: 800;
             text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-            border-radius: 6px;
-            transition: 0.3s;
+            letter-spacing: -.5px;
         }
 
-        .btn-header:hover {
-            background: #00477f;
+        .brand span {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: .2px;
         }
 
-        /* Conteúdo principal */
-        .hero {
+        .header-link {
+            padding: 12px 18px;
+            color: var(--white);
+            background: var(--blue);
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .header-link:hover {
+            background: var(--blue-dark);
+        }
+
+        main {
             flex: 1;
             width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 70px 25px;
+            max-width: 1120px;
+            margin: auto;
+            padding: 65px 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 50px;
+            gap: 55px;
         }
 
         .hero-text {
             flex: 1;
-            max-width: 550px;
+            max-width: 520px;
         }
 
-        .hero-text h1 {
-            color: #005ca9;
-            font-size: 42px;
-            line-height: 1.25;
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 8px 12px;
+            color: var(--blue);
+            background: #e5f0fa;
+            border-radius: 20px;
+            font-size: 12px;
             font-weight: 700;
         }
 
-        /* Card de serviços */
-        .login-card {
+        .hero-text h1 {
+            margin-bottom: 18px;
+            color: #174b78;
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            max-width: 450px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .service-card {
             width: 100%;
             max-width: 430px;
-            padding: 35px;
-            background: #fff;
+            padding: 32px;
+            background: var(--white);
+            border: 1px solid var(--border);
             border-radius: 14px;
-            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.08);
-            text-align: center;
+            box-shadow: 0 8px 30px rgba(20, 50, 80, .07);
         }
 
-        .card-icon {
-            width: 65px;
-            height: 65px;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #005ca9;
-            border-radius: 50%;
-        }
-
-        .login-card h2 {
-            margin-bottom: 12px;
-            color: #005ca9;
+        .service-card h2 {
+            margin-bottom: 10px;
+            color: var(--blue);
             font-size: 25px;
         }
 
-        .login-card p {
-            margin-bottom: 25px;
-            color: #666;
+        .service-card > p {
+            margin-bottom: 23px;
+            color: var(--muted);
             font-size: 14px;
             line-height: 1.6;
         }
 
-        /* Botões */
         .service-btn {
             width: 100%;
-            min-height: 48px;
+            min-height: 50px;
             margin-bottom: 12px;
-            padding: 14px 15px;
+            padding: 14px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            background: #f0f5fa;
-            color: #005ca9;
-            border: 1px solid #dce8f2;
+            justify-content: space-between;
+            gap: 10px;
+            color: var(--blue);
+            background: #f4f8fc;
+            border: 1px solid #dce8f3;
             border-radius: 7px;
             text-decoration: none;
             font-size: 14px;
-            font-weight: 600;
-            transition: 0.3s;
+            font-weight: 700;
+            transition: .2s;
         }
 
         .service-btn:hover {
-            background: #e0edf8;
-            border-color: #005ca9;
+            background: #e6f1fb;
+            border-color: var(--blue);
+            transform: translateY(-1px);
         }
 
-        .service-btn.primary {
-            background: #005ca9;
-            color: #fff;
-            border-color: #005ca9;
+        .service-btn span {
+            font-size: 18px;
         }
 
-        .service-btn.primary:hover {
-            background: #00477f;
+        .notice {
+            margin-top: 12px;
+            padding: 13px;
+            color: #586879;
+            background: #f5f7f9;
+            border-radius: 7px;
+            font-size: 11px;
+            line-height: 1.6;
         }
 
-        /* WhatsApp flutuante */
-        .float-wpp {
-            position: fixed;
-            right: 25px;
-            bottom: 25px;
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #25d366;
-            color: #fff;
-            border-radius: 50%;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            text-decoration: none;
-            z-index: 999;
-            transition: 0.3s;
+        footer {
+            padding: 22px 15px;
+            text-align: center;
+            color: var(--muted);
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            line-height: 1.7;
         }
 
-        .float-wpp:hover {
-            transform: scale(1.08);
-            background: #1ebe5d;
+        footer a {
+            color: var(--blue);
+            font-weight: 700;
         }
 
-        /* Responsividade */
+        a:focus-visible {
+            outline: 3px solid #f4ae38;
+            outline-offset: 3px;
+        }
+
         @media (max-width: 768px) {
             .site-header {
                 padding: 15px 5%;
             }
 
-            .logo-img {
-                width: 115px;
+            .brand {
+                font-size: 18px;
             }
 
-            .btn-header {
-                padding: 10px 14px;
+            .header-link {
+                padding: 11px 12px;
                 font-size: 12px;
             }
 
-            .hero {
+            main {
                 flex-direction: column;
-                justify-content: center;
+                align-items: stretch;
                 padding: 45px 20px;
-                gap: 35px;
+                gap: 30px;
             }
 
             .hero-text {
                 text-align: center;
+                max-width: none;
             }
 
-            .hero-text h1 {
-                font-size: 30px;
+            .hero-text p {
+                margin: auto;
+                font-size: 14px;
             }
 
-            .login-card {
-                max-width: 100%;
-                padding: 28px 22px;
-            }
-
-            .float-wpp {
-                width: 55px;
-                height: 55px;
-                right: 18px;
-                bottom: 18px;
+            .service-card {
+                max-width: none;
+                padding: 26px 20px;
             }
         }
 
         @media (max-width: 380px) {
-            .hero-text h1 {
-                font-size: 26px;
+            .brand {
+                font-size: 16px;
             }
 
-            .login-card h2 {
+            .header-link {
+                font-size: 11px;
+                padding: 10px;
+            }
+
+            .service-card h2 {
                 font-size: 22px;
             }
         }
@@ -235,117 +263,115 @@
 
 <body>
 
-    <!-- CABEÇALHO -->
     <header class="site-header">
-
-        <img
-            src="/cpfl-logo.png"
-            alt="Logo CPFL Energia"
-            class="logo-img"
-        >
+        <a class="brand" href="#inicio">
+            ATENDIMENTO RGE
+            <span>Página independente de informações</span>
+        </a>
 
         <a
-            href="https://wa.me/5126661165?text=Ol%C3%A1!%20Gostaria%20de%20atendimento%20sobre%3A%202%C2%AA%20via%20de%20conta."
-            class="btn-header"
+            class="header-link"
+            href="https://www.rge-rs.com.br/"
             target="_blank"
             rel="noopener noreferrer"
         >
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
-            </svg>
-
-            Minha CPFL
+            Site oficial ↗
         </a>
-
     </header>
 
+    <main id="inicio">
 
-    <!-- CONTEÚDO PRINCIPAL -->
-    <main class="hero">
+        <section class="hero-text">
+            <span class="eyebrow">CANAIS DE ATENDIMENTO</span>
 
-        <div class="hero-text">
             <h1>
-                Um jeito fácil e digital de acessar nossos serviços
+                Encontre os canais de atendimento da RGE
             </h1>
-        </div>
-
-
-        <!-- CARD DE SERVIÇOS -->
-        <section class="login-card">
-
-            <div class="card-icon">
-                <svg width="32" height="32" fill="white" viewBox="0 0 16 16">
-                    <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
-                </svg>
-            </div>
-
-            <h2>Comece por aqui</h2>
 
             <p>
-                Selecione o serviço desejado para iniciar o atendimento
-                na agência virtual:
+                Acesse os canais oficiais para consultar sua fatura,
+                solicitar serviços e encontrar informações sobre
+                fornecimento de energia elétrica.
+            </p>
+        </section>
+
+        <section class="service-card" aria-labelledby="card-title">
+
+            <h2 id="card-title">Como podemos ajudar?</h2>
+
+            <p>
+                Escolha o serviço desejado para continuar
+                diretamente no canal oficial.
             </p>
 
             <a
-                href="https://wa.me/5126661165?text=Ol%C3%A1!%20Gostaria%20de%20atendimento%20sobre%3A%202%C2%AA%20via%20de%20conta."
                 class="service-btn"
+                href="https://www.rge-rs.com.br/"
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                Religação de Energia
+                Segunda via de fatura
+                <span aria-hidden="true">↗</span>
             </a>
 
             <a
-                href="https://wa.me/5126661165?text=Ol%C3%A1!%20Gostaria%20de%20atendimento%20sobre%3A%202%C2%AA%20via%20de%20conta."
                 class="service-btn"
+                href="https://www.rge-rs.com.br/"
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                Antecipação de Fatura
+                Religação de energia
+                <span aria-hidden="true">↗</span>
             </a>
 
             <a
-                href="https://wa.me/5126661165?text=Ol%C3%A1!%20Gostaria%20de%20atendimento%20sobre%3A%202%C2%AA%20via%20de%20conta."
                 class="service-btn"
+                href="https://www.rge-rs.com.br/"
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                Solicitar Atendimento Online
+                Consulta de débitos
+                <span aria-hidden="true">↗</span>
             </a>
 
             <a
-                href="https://wa.me/5126661165?text=Ol%C3%A1!%20Gostaria%20de%20atendimento%20sobre%3A%202%C2%AA%20via%20de%20conta."
-                class="service-btn primary"
+                class="service-btn"
+                href="https://www.rge-rs.com.br/"
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                Solicitar 2ª Via de Fatura
+                Atendimento ao cliente
+                <span aria-hidden="true">↗</span>
             </a>
+
+            <div class="notice">
+                Esta é uma página independente, sem vínculo oficial
+                com a RGE ou CPFL Energia. Não solicitamos CPF,
+                senhas, códigos de acesso ou dados bancários.
+                Utilize os canais oficiais para realizar operações
+                e fornecer informações pessoais.
+            </div>
 
         </section>
 
     </main>
 
+    <footer>
+        Página independente de orientação ao consumidor.<br>
+        Para atendimento oficial, acesse
+        <a
+            href="https://www.rge-rs.com.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+        >RGE</a>.
+        <br>
+        © <span id="year"></span> Todos os direitos reservados.
+    </footer>
 
-    <!-- WHATSAPP FLUTUANTE -->
-    <a
-        href="https://wa.me/5126661165?text=Ol%C3%A1!%20Gostaria%20de%20atendimento%20sobre%3A%202%C2%AA%20via%20de%20conta."
-        class="float-wpp"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Falar no WhatsApp"
-    >
-
-        <svg
-            width="35"
-            height="35"
-            fill="currentColor"
-            viewBox="0 0 16 16"
-        >
-            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
-        </svg>
-
-    </a>
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
 
 </body>
 </html>
